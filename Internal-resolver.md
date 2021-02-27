@@ -1,5 +1,3 @@
-# Internal resolver
-
 ## Create the request
 
 ```typescript
