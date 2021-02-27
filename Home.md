@@ -1,4 +1,4 @@
 Welcome to the mediatr-ts wiki!
 
 - How to use mediatr-ts out-of-the-box with the [internal resolver](./Internal-resolver)
-- How to use mediatr-ts with [Inversify](https://inversify.io/)
+- How to configure the mediatr-ts resolver for work with [Inversify](https://inversify.io/)
