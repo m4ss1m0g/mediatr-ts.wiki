@@ -1,5 +1,3 @@
-# Inversify resolver
-
 At the very beginning of your app you **MUST** setup the resolver with inversify, or at least **BEFORE** using the `@Handler` attribute and/or the `Mediator` class.
 
 ## Configure the resolver
