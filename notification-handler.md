@@ -9,6 +9,7 @@ class Ping implements INotification {
 }
 
 // The notification handler
+// You can opionally specify an order in which the message must be processed.
 @NotificationHandler(Ping, 1)
 class Pong1 implements INotificationHandler<Ping> {
     async handle(notification: Ping): Promise<void> {
