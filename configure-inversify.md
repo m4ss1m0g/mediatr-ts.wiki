@@ -1,4 +1,4 @@
-At the very beginning of your app you **MUST** setup the resolver with inversify, or at least **BEFORE** using the `@Handler` attribute and/or the `Mediator` class.
+At the very beginning of your app you **MUST** setup the resolver with inversify, or at least **BEFORE** using the `@RequestHandler` or `@NotificationHandler` attributes and/or the `Mediator` class.
 
 ## Configure the resolver
 
@@ -7,9 +7,8 @@ import container from "whatever";
 
 // inversify.resolver.ts -> Implement the resolver
 class InversifyResolver implements IResolver {
-    resolve<Input, Output>(name: string): IRequestHandler<IRequest<Input>, Output> {
-        const fx: IRequestHandler<IRequest<Input>, Output> = container.get(name);
-        return fx;
+    resolve<T>(name: string): T {
+        return container.get(name);
     }
     add(name: string, instance: Function): void {
         container.bind(name).to(instance as any);
@@ -25,7 +24,7 @@ class InversifyResolver implements IResolver {
 }
 ```
 
-## Configure the settings resolver 
+## Configure the settings resolver
 
 ``` typescript
 // app.ts -> this can be defined at the beginning of the app
@@ -36,6 +35,7 @@ import container from "whatever";
 settings.resolver = new InversifyResolver();
 
 ```
+
 ## Configure Inversify
 
 ``` typescript
@@ -74,7 +74,7 @@ class Request implements IRequest<number> {
 
 ``` typescript
 // Decorate the handler request with Handler and injectable attribute, notice the warrior property
-@Handler(Request)
+@RequestHandler(Request)
 @injectable()
 class HandlerRequest implements IRequestHandler<Request, string> {
     @inject(TYPES.IWarrior)
