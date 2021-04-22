@@ -26,10 +26,12 @@ class InversifyResolver implements IResolver {
 
 ## Configure the settings resolver
 
+This operation MUST BE DONE at very beginning of the app.
+
 ``` typescript
 // app.ts -> this can be defined at the beginning of the app
 import settings from "@/models/settings";
-import container from "whatever";
+import InversifyResolver from "whatever";
 
 // Magic happens here
 settings.resolver = new InversifyResolver();
@@ -55,42 +57,4 @@ class Ninja implements IWarrior {
 }
 
 container.bind<IWarrior>(TYPES.IWarrior).to(Ninja);
-```
-
-## Configure the request
-
-``` typescript
-// The request object
-class Request implements IRequest<number> {
-    public thenumber: number;
-
-    constructor(thenumber: number) {
-        this.thenumber = thenumber;
-    }
-}
-```
-
-## Create the request handler with `@injectable` attribute
-
-``` typescript
-// Decorate the handler request with Handler and injectable attribute, notice the warrior property
-@RequestHandler(Request)
-@injectable()
-class HandlerRequest implements IRequestHandler<Request, string> {
-    @inject(TYPES.IWarrior)
-    public warrior: IWarrior; // Instantiated by the inversify
-
-    public handle(value: Request): Promise<string> {
-        return Promise.resolve(`We has ${value.thenumber} ${this.warrior.fight()}`);
-    }
-}
-```
-
-## Send the request
-
-``` typescript
-const mediator = new Mediator();
-const result = await mediator.send<string>(new Request(99));
-
-// result => "We has 99 ninja fight"
 ```
