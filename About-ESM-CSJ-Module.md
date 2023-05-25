@@ -1,0 +1,4 @@
+- [Jest support](https://github.com/kulshekhar/ts-jest/issues/1709)
+- [Typescript](https://www.typescriptlang.org/docs/handbook/esm-node.html)
+- [NodeJS](https://github.com/nodejs/node/issues/34515#issuecomment-664209714)
+- [NodeJS](https://github.com/nodejs/node/issues/46006)
